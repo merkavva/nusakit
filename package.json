@@ -1,0 +1,117 @@
+{
+  "name": "nusakit",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript utilities for Indonesian data formats: phone numbers, Rupiah & terbilang, NPWP (15/16-digit), NIK parser, and WIB/WITA/WIT dates.",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./phone": {
+      "import": {
+        "types": "./dist/esm/phone.d.ts",
+        "default": "./dist/esm/phone.js"
+      },
+      "require": {
+        "types": "./dist/cjs/phone.d.ts",
+        "default": "./dist/cjs/phone.js"
+      }
+    },
+    "./rupiah": {
+      "import": {
+        "types": "./dist/esm/rupiah.d.ts",
+        "default": "./dist/esm/rupiah.js"
+      },
+      "require": {
+        "types": "./dist/cjs/rupiah.d.ts",
+        "default": "./dist/cjs/rupiah.js"
+      }
+    },
+    "./npwp": {
+      "import": {
+        "types": "./dist/esm/npwp.d.ts",
+        "default": "./dist/esm/npwp.js"
+      },
+      "require": {
+        "types": "./dist/cjs/npwp.d.ts",
+        "default": "./dist/cjs/npwp.js"
+      }
+    },
+    "./nik": {
+      "import": {
+        "types": "./dist/esm/nik.d.ts",
+        "default": "./dist/esm/nik.js"
+      },
+      "require": {
+        "types": "./dist/cjs/nik.d.ts",
+        "default": "./dist/cjs/nik.js"
+      }
+    },
+    "./date": {
+      "import": {
+        "types": "./dist/esm/date.d.ts",
+        "default": "./dist/esm/date.js"
+      },
+      "require": {
+        "types": "./dist/cjs/date.d.ts",
+        "default": "./dist/cjs/date.js"
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-pkg-types.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "indonesia",
+    "indonesian",
+    "rupiah",
+    "terbilang",
+    "npwp",
+    "nik",
+    "ktp",
+    "phone",
+    "wib",
+    "wita",
+    "wit",
+    "typescript",
+    "zero-dependency"
+  ],
+  "author": "merkavva <47105623+merkavva@users.noreply.github.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/merkavva/nusakit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/merkavva/nusakit/issues"
+  },
+  "homepage": "https://github.com/merkavva/nusakit#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
