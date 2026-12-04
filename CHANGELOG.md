@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.0] - 2026-12-04
+
+### Added
+- `nusakit/npwp`: DJP Coretax 22-digit NITKU (*Nomor Identitas Tempat Kegiatan Usaha*) utilities (`cleanNitku`, `isValidNitku`, `parseNitku`, `toNitku`, `formatNitku`, `maskNitku`) and 16-digit statutory taxpayer classification (`classifyNpwp16` per PMK 112/PMK.03/2022 & PER-6/PJ/2024).
+- `nusakit/bank`: New subpath module with offline Bank Indonesia 3-digit clearing directory (`INDONESIAN_BANKS`, `formatBankCode`, `getBankByCode`, `isValidBankCode`, `searchBanks`) covering state-owned, private, Sharia, digital, and regional BPD banks.
+- Repository maintenance: added `SECURITY.md`, pull request template, minimal CI permissions, and npm release workflow.
+
 ## [0.1.0] - 2026-11-22
 
 ### Added

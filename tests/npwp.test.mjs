@@ -6,6 +6,13 @@ import {
   formatNpwp,
   convertNpwp15To16,
   maskNpwp,
+  classifyNpwp16,
+  cleanNitku,
+  isValidNitku,
+  parseNitku,
+  toNitku,
+  formatNitku,
+  maskNitku,
 } from '../dist/esm/npwp.js';
 
 test('cleans and validates 15-digit and 16-digit NPWP', () => {
@@ -46,4 +53,60 @@ test('formats, converts 15-to-16, and masks NPWP', () => {
   assert.equal(maskNpwp('3174011508950001'), '3174 **** **** 0001');
   assert.equal(maskNpwp('3174011508950001', '#'), '3174 #### #### 0001');
   assert.equal(maskNpwp('000000000000000'), null);
+});
+
+test('classifies 16-digit NPWP and handles 22-digit DJP Coretax NITKU', () => {
+  assert.equal(classifyNpwp16('0012345678901234'), 'corporate-or-nonresident');
+  assert.equal(classifyNpwp16('3174011508950001'), 'individual-wni');
+  assert.equal(classifyNpwp16('012345678901234'), null);
+
+  assert.equal(toNitku('01.234.567.8-901.234'), '0012345678901234000000');
+  assert.equal(toNitku('3174011508950001', 12), '3174011508950001000012');
+  assert.equal(toNitku('3174011508950001', '000105'), '3174011508950001000105');
+  assert.equal(toNitku('3174011508950001', -1), null);
+  assert.equal(toNitku('3174011508950001', '1234567'), null);
+
+  const hq = parseNitku('0012 3456 7890 1234 - 000000');
+  assert.deepEqual(hq, {
+    nitku: '0012345678901234000000',
+    npwp16: '0012345678901234',
+    branchSequence: '000000',
+    isHeadquarters: true,
+    taxpayerCategory: 'corporate-or-nonresident',
+  });
+
+  const branch = parseNitku('3174.0115.0895.0001.000003');
+  assert.deepEqual(branch, {
+    nitku: '3174011508950001000003',
+    npwp16: '3174011508950001',
+    branchSequence: '000003',
+    isHeadquarters: false,
+    taxpayerCategory: 'individual-wni',
+  });
+
+  // Rejects all-zero 16-digit taxpayer prefix even if branch sequence is non-zero
+  assert.equal(cleanNitku('0000000000000000000001'), null);
+  assert.equal(isValidNitku('0000000000000000000000'), false);
+  assert.equal(isValidNitku('3174 0115 0895 0001 - 000000'), true);
+
+  assert.equal(
+    formatNitku('3174011508950001000000'),
+    '3174 0115 0895 0001 - 000000',
+  );
+  assert.equal(
+    formatNitku('3174011508950001000000', { style: 'dotted' }),
+    '3174.0115.0895.0001.000000',
+  );
+  assert.equal(
+    maskNitku('3174011508950001000000'),
+    '3174 **** **** 0001 - 000000',
+  );
+  assert.equal(
+    maskNitku('3174011508950001000000', '🔒').isWellFormed(),
+    true,
+  );
+  assert.equal(
+    maskNitku('3174011508950001000000', null),
+    '3174 **** **** 0001 - 000000',
+  );
 });
