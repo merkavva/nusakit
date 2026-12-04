@@ -102,8 +102,8 @@ test('classifies 16-digit NPWP and handles 22-digit DJP Coretax NITKU', () => {
     '3174 **** **** 0001 - 000000',
   );
   assert.equal(
-    maskNitku('3174011508950001000000', '🔒').isWellFormed(),
-    true,
+    maskNitku('3174011508950001000000', '🔒'),
+    '3174 🔒🔒🔒🔒 🔒🔒🔒🔒 0001 - 000000',
   );
   assert.equal(
     maskNitku('3174011508950001000000', null),
