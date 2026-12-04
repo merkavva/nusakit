@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.2.1] - 2026-12-05
+## [0.2.0] - 2026-12-05
 
 ### Added
 - `nusakit/npwp`: DJP Coretax 22-digit NITKU (*Nomor Identitas Tempat Kegiatan Usaha*) utilities (`cleanNitku`, `isValidNitku`, `parseNitku`, `toNitku`, `formatNitku`, `maskNitku`) and 16-digit statutory taxpayer classification (`classifyNpwp16` per PMK 112/PMK.03/2022 & PER-6/PJ/2024).
