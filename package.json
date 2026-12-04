@@ -1,6 +1,6 @@
 {
   "name": "nusakit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Zero-dependency TypeScript utilities for Indonesian data formats: phone numbers, Rupiah & terbilang, Coretax NPWP/NITKU, NIK parser, bank clearing codes, and WIB/WITA/WIT dates.",
   "type": "module",
   "main": "./dist/cjs/index.js",
